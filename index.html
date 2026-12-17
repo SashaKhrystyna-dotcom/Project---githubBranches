@@ -84,6 +84,26 @@
                 <p class="newsletter-message" id="newsletter-message" role="status" aria-live="polite"></p>
             </form>
         </section>
+
+        <section class="cards-grid cards-grid-more" aria-label="More stories">
+            <article class="story-card">
+                <div class="story-image story-image-five" role="img" aria-label="Woman enjoying a winter trip"></div>
+                <p class="story-category">Lifestyle</p>
+                <h2>Top 10 song for running</h2>
+                <p class="story-description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </article>
+
+            <article class="story-card">
+                <div class="story-image story-image-six" role="img" aria-label="Road through snowy mountains"></div>
+                <p class="story-category">Lifestyle</p>
+                <h2>Cold winter days</h2>
+                <p class="story-description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </article>
+        </section>
+
+        <div class="load-more-wrap">
+            <button class="load-more" type="button" id="load-more">Load more</button>
+        </div>
     </main>
 
     <script>
@@ -103,6 +123,13 @@
             newsletterMessage.textContent = "Thank you! Your email has been subscribed.";
             newsletterForm.reset();
         });
+
+            const loadMoreButton = document.querySelector("#load-more");
+
+            loadMoreButton.addEventListener("click", () => {
+                loadMoreButton.textContent = "No more stories";
+                loadMoreButton.disabled = true;
+            });
     </script>
 </body>
 </html>
