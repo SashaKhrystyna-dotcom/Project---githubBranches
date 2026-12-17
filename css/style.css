@@ -509,14 +509,90 @@ body {
     color: #777a7d;
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+    .header-inner,
+    .main-content,
+    .footer-inner {
+        width: min(100% - 40px, 1060px);
+    }
+
+    .header-inner {
+        height: 92px;
+    }
+
+    .logo {
+        margin-left: 0;
+        font-size: 24px;
+        letter-spacing: 5px;
+    }
+
+    .main-nav {
+        gap: 24px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+    .main-content {
+        padding-top: 16px;
+    }
+
+    .featured-image {
+        aspect-ratio: 16 / 8.5;
+        background-size: cover;
+        background-position: center 42%;
+    }
+
+    .featured-copy {
+        max-width: 720px;
+        margin-top: 38px;
+    }
+
+    .featured-copy h1 {
+        font-size: 38px;
+    }
+
+    .featured-body {
+        column-gap: 32px;
+    }
+
+    .cards-grid,
+    .cards-grid-more {
+        max-width: 720px;
+        column-gap: 36px;
+        row-gap: 64px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .story-card h2,
+    .cards-grid-more .story-card h2 {
+        font-size: 26px;
+    }
+
+    .newsletter {
+        padding: 64px 24px;
+    }
+
+    .newsletter-form {
+        width: min(520px, 100%);
+    }
+
+    .footer-inner {
+        min-height: 112px;
+    }
+}
+
 @media (max-width: 600px) {
     .header-inner {
         width: min(100% - 32px, 1060px);
         height: auto;
         min-height: 82px;
-        align-items: flex-start;
+        flex-direction: column;
+        align-items: stretch;
         padding: 22px 0;
-        gap: 18px;
+        gap: 14px;
     }
 
     .logo {
@@ -525,9 +601,10 @@ body {
     }
 
     .main-nav {
-        justify-content: flex-end;
+        width: 100%;
+        justify-content: space-between;
         flex-wrap: wrap;
-        gap: 12px 20px;
+        gap: 8px 12px;
     }
 
     .main-nav a {
@@ -551,11 +628,21 @@ body {
     }
 
     .featured-copy h1 {
-        font-size: 32px;
+        font-size: clamp(28px, 9vw, 32px);
+        line-height: 1.18;
+    }
+
+    .featured-lead {
+        font-size: 17px;
     }
 
     .featured-body {
         columns: 1;
+    }
+
+    .featured-meta {
+        align-items: flex-start;
+        gap: 16px;
     }
 
     .cards-grid {
