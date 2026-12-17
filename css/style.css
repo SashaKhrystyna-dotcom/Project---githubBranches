@@ -194,6 +194,80 @@ body {
     text-transform: uppercase;
 }
 
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+    row-gap: 82px;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 80px 0;
+}
+
+.story-card {
+    min-width: 0;
+}
+
+.story-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 28px;
+    background-color: #dde0dd;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: saturate(0.72);
+    transition: filter 220ms ease, transform 220ms ease;
+}
+
+.story-card:hover .story-image {
+    filter: saturate(1);
+    transform: translateY(-3px);
+}
+
+.story-image-one {
+    background-image: url("https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=82");
+}
+
+.story-image-two {
+    background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=82");
+}
+
+.story-image-three {
+    background-image: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=82");
+}
+
+.story-image-four {
+    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82");
+}
+
+.story-category {
+    margin: 0 0 16px;
+    color: #9a9c99;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.story-card h2 {
+    margin: 0 0 16px;
+    color: #343638;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.story-description {
+    margin: 0;
+    color: #777a7d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
 @media (max-width: 600px) {
     .header-inner {
         width: min(100% - 32px, 1060px);
@@ -241,5 +315,15 @@ body {
 
     .featured-body {
         columns: 1;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+        row-gap: 52px;
+        padding: 56px 0;
+    }
+
+    .story-image {
+        margin-bottom: 22px;
     }
 }
