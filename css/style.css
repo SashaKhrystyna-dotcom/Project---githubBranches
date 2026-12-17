@@ -371,7 +371,22 @@ body {
 }
 
 .cards-grid-more {
-    padding: 82px 0 64px;
+    max-width: 1060px;
+    column-gap: 72px;
+    padding: 92px 0 72px;
+}
+
+.cards-grid-more .story-image {
+    aspect-ratio: 16 / 11;
+}
+
+.cards-grid-more .story-card h2 {
+    font-size: clamp(28px, 3.5vw, 36px);
+}
+
+.cards-grid-more .story-description {
+    max-width: 440px;
+    font-size: 15px;
 }
 
 .story-image-five {
@@ -385,26 +400,30 @@ body {
 .load-more-wrap {
     display: flex;
     justify-content: center;
-    padding: 0 0 100px;
+    padding: 12px 0 112px;
 }
 
 .load-more {
-    min-width: 164px;
-    height: 58px;
-    border: 1px solid #777a7d;
-    background: transparent;
+    min-width: 220px;
+    height: 68px;
+    border: 2px solid #777a7d;
+    border-radius: 2px;
+    background: #fff;
     color: #343638;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 15px;
+    font-size: 17px;
+    letter-spacing: 0.4px;
+    box-shadow: 8px 8px 0 #dedfdd;
     cursor: pointer;
-    transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+    transition: background 200ms ease, color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
 .load-more:hover,
 .load-more:focus-visible {
     background: #343638;
     color: #fff;
-    transform: translateY(-2px);
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 #cfd1ce;
 }
 
 @media (max-width: 600px) {
@@ -464,5 +483,23 @@ body {
 
     .story-image {
         margin-bottom: 22px;
+    }
+
+    .cards-grid-more {
+        max-width: 100%;
+        padding: 64px 0 52px;
+    }
+
+    .cards-grid-more .story-card h2 {
+        font-size: 28px;
+    }
+
+    .load-more-wrap {
+        padding-bottom: 76px;
+    }
+
+    .load-more {
+        width: min(220px, calc(100% - 24px));
+        height: 62px;
     }
 }
