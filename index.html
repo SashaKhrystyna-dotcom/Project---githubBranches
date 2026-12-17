@@ -70,6 +70,39 @@
                 <p class="story-description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
             </article>
         </section>
+
+        <section class="newsletter" aria-labelledby="newsletter-title">
+            <h2 id="newsletter-title">Sign up for our newsletter!</h2>
+            <form class="newsletter-form" id="newsletter-form">
+                <label class="newsletter-label" for="newsletter-email">Enter a valid email address</label>
+                <div class="newsletter-input-row">
+                    <input id="newsletter-email" name="email" type="email" autocomplete="email" required>
+                    <button type="submit" aria-label="Subscribe">
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+                <p class="newsletter-message" id="newsletter-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
     </main>
+
+    <script>
+        const newsletterForm = document.querySelector("#newsletter-form");
+        const newsletterEmail = document.querySelector("#newsletter-email");
+        const newsletterMessage = document.querySelector("#newsletter-message");
+
+        newsletterForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!newsletterEmail.checkValidity()) {
+                newsletterMessage.textContent = "Please enter a valid email address.";
+                newsletterEmail.focus();
+                return;
+            }
+
+            newsletterMessage.textContent = "Thank you! Your email has been subscribed.";
+            newsletterForm.reset();
+        });
+    </script>
 </body>
 </html>
