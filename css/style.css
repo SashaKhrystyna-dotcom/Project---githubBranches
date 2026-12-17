@@ -4,18 +4,20 @@
 
 body {
     margin: 0;
-    background: #fff;
-    color: #626262;
+    background: #f7f7f6;
+    color: #777a7d;
 }
 
 .site-header {
     width: 100%;
-    background: #fff;
+    background: rgba(248, 248, 247, 0.96);
+    border-bottom: 1px solid #dedfdd;
+    box-shadow: 0 10px 32px rgba(43, 45, 46, 0.06);
 }
 
 .header-inner {
     width: min(1060px, calc(100% - 48px));
-    height: 96px;
+    height: 104px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -23,38 +25,65 @@ body {
 }
 
 .logo {
-    color: #1a1a1a;
-    font-family: "Courier New", monospace;
-    font-size: 17px;
+    color: #292b2c;
+    margin-left: 10px;
+    font-family: "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: 4px;
+    letter-spacing: 7px;
     text-decoration: none;
+    text-shadow: none;
 }
 
 .main-nav {
     display: flex;
     align-items: center;
-    gap: clamp(28px, 5vw, 62px);
+    gap: clamp(22px, 4vw, 48px);
 }
 
 .main-nav a {
-    color: #626262;
-    font-family: "Times New Roman", serif;
-    font-size: 12px;
-    line-height: 1;
+    position: relative;
+    padding: 10px 2px;
+    color: #777a7d;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
     text-decoration: none;
-    transition: color 180ms ease;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    height: 2px;
+    background: #3f4244;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms ease;
 }
 
 .main-nav a:hover,
 .main-nav a:focus-visible {
-    color: #111;
+    color: #292b2c;
+    transform: translateY(-1px);
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
 }
 
 .main-nav a:focus-visible,
 .logo:focus-visible {
-    outline: 2px solid #626262;
+    outline: 2px solid #777a7d;
     outline-offset: 5px;
 }
 
@@ -66,6 +95,11 @@ body {
         align-items: flex-start;
         padding: 22px 0;
         gap: 18px;
+    }
+
+    .logo {
+        margin-left: 0;
+        font-size: 21px;
     }
 
     .main-nav {
